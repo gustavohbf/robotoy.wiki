@@ -2,7 +2,7 @@
 
 This table presents all the hardware parts needed for assembling the **Robotoy Alpha** model. For your convenience there are also some prices shown based on search through some well-known marketplaces. Beware that these prices may vary a lot and may be outdated eventually.
 
-<img src="gustavohbf.github.io/robotoy/images/img7125.jpg" width="48">
+<img src="https://gustavohbf.github.io/robotoy/images/img7125.jpg" width="256">
 
 > Some parts were chosen considering lower price and high availability compared to other alternatives. Some smaller parts (with princes under $1 in this table) may have to be purchased in batch.
  
@@ -83,7 +83,7 @@ If you have purchased the chassis kit ZK-4 (item 4 on the list), remember to rem
 
 This kit usually includes four sets of wheels, motors and encoder discs. This means that you could assembly a 4 wheeled robot with one kit of these. RoboToy's software is ready to be used with either a 4 wheeled robot or a 2 wheeled robot. But it turns out that, at least in my own experiments, I found it difficult to make the robot turn around with all the 4 wheels mounted on this particular chassis kit. It could easily go forward and backwards but could barely turn around with the usual pivot spinning. The problem might be related to the inter axis distances. Anyway, I decided to replace the two frontal wheels (and their corresponding motors) for a dumb swivel ball caster (item 17 on the list). Doing so made the robot turn around much more easily. It's also important to note that the weight over the robot must be distributed in such a way that makes it looks balanced right above the rear wheeled axis. If you don't do this, the frontal swivel ball may impose significant drag to the rotating movement.
 
-<img src="gustavohbf.github.io/robotoy/images/img6760.jpg" width="48">
+<img src="https://gustavohbf.github.io/robotoy/images/img6760.jpg" width="128">
 
 This leaves you an option to make two robots out of one kit, since each one would have two sets of wheels, motors and encoder discs, plus one acrylic plate for each one. But you will eventually figures that the assembly is not rigid enough with just one acrylic plate. So you should either consider some other options or just leave the spare wheels for some other project you might have. 
 
@@ -102,7 +102,7 @@ If you decided to leave each robot with just 2 wheels, mount the swivel ball cas
 
 In this section you will be assembling and configuring the Arduino and the recommended motor driver shield. The provided Arduino sketch should work with the first version of Adafruit's motor driver shield.
 
-<img src="gustavohbf.github.io/robotoy/images/motorshield.jpg" width="48">
+<img src="https://gustavohbf.github.io/robotoy/images/motorshield.jpg" width="128">
 
 You may skip part of this step if you decided not to use Arduino in this project (i.e. following the lower cost variant). In this case you should wire Raspberry Pi's GPIO directly to the terminals of the motor driver shield. There is another section that explains how to do it. Even though you will have to connect motors and external power supply to the motor driver shield as explained here. 
 
@@ -229,7 +229,7 @@ Through the next steps we are going to do some connections to the Raspberry's GP
 
 > The following table shows the pin numbers according to three different numbering standards: Broadcom BCM (more common if you have been programming Raspberry with Python), physical numbering (as you count physically) and that other one defined by 'wiringPi' library (the one used in RoboToy configuration file). These pin positions match those ones on the Raspberry Pi 3 header as you look at it with USB connections pointing down. 
 
-<img src="gustavohbf.github.io/robotoy/images/j8header.jpg" width="48">
+<img src="https://gustavohbf.github.io/robotoy/images/j8header.jpg" width="512">
 
 |  Use in RoboToy | BCM | WiringPi | Physical | Physical | WiringPi | BCM |  Use in RoboToy |
 |----------------:|----:|---------:|---------:|----------|----------|-----|-----------------|
@@ -284,6 +284,9 @@ The table below shows what need to be connected to where. Unless you are assembl
 
 On the driver board almost all the wirings should go to the 'digital pin header' (with printed numbers going from 0 up to 13), except for one: the Vcc signal should go to the '5V' marked on the header on the other side.
 
+<img src="https://gustavohbf.github.io/robotoy/images/img6939.jpg" width="128">
+
+
 In the column corresponding to the Raspberry Pi's GPIO it's being shown numbers according three different common numbering standards. 'w' refers to 'wiringPi standard', 'bcm' refers to the 'BCM standard' and 'p' refers to physical numbering standard. You may choose to wire to different pins as long as you change the corresponding configuration parameters in RoboToy configuration file accordingly.
 
 | Raspberry Pi pin number |  Motor driver pin position  |  Designation                              |
@@ -299,12 +302,10 @@ In the column corresponding to the Raspberry Pi's GPIO it's being shown numbers 
 |3v3 power p17            |5V                           | Power for the TTL level circuitry         |
 |Ground    p25            |Gnd                          | Ground for the TTL level circuitry        |
 
-<img src="gustavohbf.github.io/robotoy/images/img6939.jpg" width="48">
-
 
 ## Step 5: Turret
 
-<img src="gustavohbf.github.io/robotoy/images/img7121.jpg" width="48">
+<img src="https://gustavohbf.github.io/robotoy/images/img7121.jpg" width="128">
 
 The 'turret' comprehends the optical components of a Robotoy. It includes the following parts:
 
@@ -325,7 +326,7 @@ You could try to mount everything over a breadboard as a quick fix in order to t
 
 > Note: the TSOP used here have a internal 30kOhm resistor between their 'OUT' terminal and 'Vs' terminal (according to the TSOP4838 datasheet). Raspberry's GPIO should not get an input with 5V level because it's supposed to be working within the 0v - 3.3V interval. On the other hand, I could not make my TSOP work with a supply Vs of just 3.3V. I needed to provide it a supply Vs of 5V. So, in order to provide the needed 5V for making it work and be safe regarding to GPIO's 3.3V limit, I decided to use the internal 50kOhm 'pull down' resistors of Raspberry in my GPIO input configuration. Doing this way I would have a simple voltage divider using the internal TSOP's resistor (30k) and the internal GPIO's resistor (50k), making GPIO read something within the 0 - 3.3v range. You may try something else if you have a TSOP with different specification. In case you do something different, you may have to change the 'ir.pinDetector.resistor' property in RoboToy configuration file.
 
-For the sake of this project there is already a 'turret model' that you may choose to use. It's a model to be used in a '3d printer'. This model is located in the 'design/3dprint/turret' folder of the source project. There are different file formats for different printing needs. You only need to choose one of these. Check the README file in the model's folder for more instructions about this 3d model. <img src="gustavohbf.github.io/robotoy/images/img7099.jpg" width="48" align="right">
+For the sake of this project there is already a 'turret model' that you may choose to use. It's a model to be used in a '3d printer'. This model is located in the 'design/3dprint/turret' folder of the source project. There are different file formats for different printing needs. You only need to choose one of these. Check the README file in the model's folder for more instructions about this 3d model. <img src="https://gustavohbf.github.io/robotoy/images/img7099.jpg" width="128" align="right">
 
 If you don't own one 3d printer, you can find somewhere else to print. There are some places on Internet where you pay for printing a model you want. Since this particular model is very simple and small, it should not be too expensive (about $6 according to [3D Printing Price Check](http://3dprintingpricecheck.com/)). 
 
@@ -333,11 +334,11 @@ If you don't own one 3d printer, you can find somewhere else to print. There are
 
 If you chose to use the turret 3d model, check the little dots on the 'head' part of it. You should be able to insert the four leads of the RGB led through the four dots in the middle. Take care while doing so. You must keep them separated from each other. 
 
-Alongside the borders you will see four three dots markings. Carefully plug the four TSOP IR detectors on each one of them. The bump should be facing outwards. <img src="gustavohbf.github.io/robotoy/images/img7100.jpg" width="48" align="right">
+Alongside the borders you will see four three dots markings. Carefully plug the four TSOP IR detectors on each one of them. The bump should be facing outwards. <img src="https://gustavohbf.github.io/robotoy/images/img7100.jpg" width="128" align="right">
 
 If you have good soldering skills, you should try to solder one wire to each lead inside the turret. But it may be a hard task for someone not that skilled (you could burn the 3d printed parts or something else). 
 
-An easier approach would be connecting each lead to a dupont cable and sticking it together with small pieces of insulating tape. Just be careful to keep all leads separated from each other. You could use a female-to-female cable on the longer lead of RGB led (the 'common anode') and a male-to-female cable for everything else. The common anode of RGB led can be wired directly to the Raspberry Pi 3V3 and the rest may be wired to a breadboard. It's a good idea to choose different colors for each part. <img src="gustavohbf.github.io/robotoy/images/img7110.jpg" width="48" align="right">
+An easier approach would be connecting each lead to a dupont cable and sticking it together with small pieces of insulating tape. Just be careful to keep all leads separated from each other. You could use a female-to-female cable on the longer lead of RGB led (the 'common anode') and a male-to-female cable for everything else. The common anode of RGB led can be wired directly to the Raspberry Pi 3V3 and the rest may be wired to a breadboard. It's a good idea to choose different colors for each part. <img src="https://gustavohbf.github.io/robotoy/images/img7110.jpg" width="128" align="right">
 
 The table below shows a suggestion of colors. Depending on the electronic components you used, refer to the corresponding datasheet for the correct pin position. 
 
@@ -363,24 +364,24 @@ The Raspberry Camera is just about the right size to fit inside the turret 'head
 
 After mounting the turret and gluing all the 3d parts together (take care not to glue the camera module as well), you can fix the turret's base over the upper acrylic plate. A good place would be the central part of it, just were the holes from the base aligns to those on the chassis. Use the M2.5 screws and hex nuts. The turret should be firmly attached to the chassis.
 
-You may do all the required connections for this circuitry on a breadboard sitting next to it. Just follow the sketch. If you pick different pins on the GPIO, you will have to change some parameters in the RoboToy configuration files accordingly. <img src="gustavohbf.github.io/robotoy/images/img7112.jpg" width="48" align="right">
+You may do all the required connections for this circuitry on a breadboard sitting next to it. Just follow the sketch. If you pick different pins on the GPIO, you will have to change some parameters in the RoboToy configuration files accordingly. <img src="https://gustavohbf.github.io/robotoy/images/img7112.jpg" width="128" align="right">
 
 Finally, connect the Camera Module flat cable into the CSI on Raspberry Pi. It should pass through the turret's 'neck'. Take care to connect it in the proper way (it won't work in the opposite way).
 
 
 ## Step 6: Battery
 
-<img src="gustavohbf.github.io/robotoy/images/powercell.jpg" width="48">
+<img src="https://gustavohbf.github.io/robotoy/images/powercell.jpg" width="128">
 
 There are several options for powering up Raspberry, Arduino and anything else. Here in this project we are using a 'powerbank' with USB connection just like we would do in order to power up smartphones and tablets. The battery suggested (item 5 on the list) have two USB ports for charging two different devices at the same time. In this case we are going to use one for powering up the motors and the other for powering up Raspberry. Note that one of these USB ports has a higher current rating (hopefully something like 2A or higher). We will use this for powering the motors. The other one (something about 1A) will be used to power up Raspberry.
 
 The battery is the heaviest part of the robot, so you have to consider carefully where to mount it.
 
-If you have mounted a two wheeled robot, then you should try to make the center of mass lying somewhere on the imaginary line between the two motors. Doing so will make your robot rotate nicely. In this case, if you have followed all the suggestions made in this page with most of the parts mounted on the frontal part of the chassis, the battery should be mounted behind the robot, a few inches behind the rear motors. 
+If you have mounted a two wheeled robot, then you should try to make the center of mass lying somewhere on the imaginary line between the two motors. Doing so will make your robot rotate nicely. In this case, if you have followed all the suggestions made in this page with most of the parts mounted on the frontal part of the chassis, the battery should be mounted behind the robot, a few inches behind the rear motors. <img src="https://gustavohbf.github.io/robotoy/images/img7030.jpg" width="128" align="right">
 
 If you have mounted a four wheeled robot, then you should try to keep the battery somewhere more central. 
 
-<img src="gustavohbf.github.io/robotoy/images/img7023.jpg" width="48" align="left"> Use the remaining parts you have in order to keep the battery fixed. Remember that you should keep everything steady when you robot moves. A quick and dirty hint is to use the battery casing itself (i.e. the package where it was lying when you purchased it). Hopefully you haven't thrown it away. Doing some cuts it's possible to make room for USB connectors above. This casing may be attached to the rear part of the upper chassis by using three angle brackets (two for holding the casing attached to the chassis and one for holding the battery inside the casing). <img src="gustavohbf.github.io/robotoy/images/img7030.jpg" width="48" align="right">
+<img src="https://gustavohbf.github.io/robotoy/images/img7023.jpg" width="128" align="left"> Use the remaining parts you have in order to keep the battery fixed. Remember that you should keep everything steady when you robot moves. A quick and dirty hint is to use the battery casing itself (i.e. the package where it was lying when you purchased it). Hopefully you haven't thrown it away. Doing some cuts it's possible to make room for USB connectors above. This casing may be attached to the rear part of the upper chassis by using three angle brackets (two for holding the casing attached to the chassis and one for holding the battery inside the casing). 
 
 
 ## Step 7: Final connections
