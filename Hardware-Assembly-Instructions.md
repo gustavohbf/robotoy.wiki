@@ -388,7 +388,7 @@ If you have mounted a four wheeled robot, then you should try to keep the batter
 
 ## Step 7: RFID module
 
-In case you have a kit with RFID module and some tags (cards), it may be used by RoboToy to make the game more interesting. The RFID module should be attached to the lower part of chassis, next to where you attached the Arduino board, making it close to the floor (about 2 cm away).
+In case you have a kit with RFID module and some tags (cards), it may be used by RoboToy to make the game more interesting. The RFID module should be attached to the lower acrylic plate, next to where you attached the Arduino board, making it close to the floor (about 2 cm away).
 
 In this model we are using the RFID module MFRC522 (frequency 13.56 MHz). The RFID card frequency must match the module's frequency. It doesn't matter what is recorded in each RFID card since the game only uses the UID of each card.
 
