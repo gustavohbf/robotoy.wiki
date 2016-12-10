@@ -204,7 +204,46 @@ Install the package 'librxtx-java' with:
 This command will install some library files needed by the Java code used in RoboToy.
 
 
-## Step 7: Install RoboToy
+## Step 7: Enable SPI bus for RFID module
+
+If you are using the RFID kit, you should enable the SPI bus in Raspberry Pi in order to use the RFID module.
+
+Execute 'raspi-config'.
+
+    $ sudo raspi-config
+    
+Use the arrows keys to move to the 'Advanced Options', then go to 'SPI Enable/Disable'. Select 'enable'. Confirm 'YES' to the prompt 'Would you like the SPI interface to be enabled?'.
+
+After exiting and saving, it may ask to reboot.
+
+Use a text editor with root privilege to edit the file **/boot/config.txt** 
+
+Locate the line that says **dtparam=spi=on** and add this line just after that line:
+
+    dtoverlay=spi-bcm2835
+
+> Note: the 'bcm2835' name in the line above may change in future versions. In order to make sure you got the right name, try this command in shell before editing the 'config.txt' file:
+
+    $ lsmod | grep spi_bcm*
+
+The response should be something like this (the actual numbers may vary):
+
+    spi_bcm2835      6678  0
+
+Reboot.
+
+    $ sudo reboot
+
+Make sure the SPI bus is enabled by running this shell command:
+
+    $ ls /dev/spi*
+
+The response should be something like this (if the response is empty, there might be problem enabling SPI bus in previous steps).
+
+    /dev/spidev0.0 /dev/spidev0.1
+
+
+## Step 8: Install RoboToy
 
 Finally it's time to install RoboToy. These instructions have already been included in 'README' file, but are repeated here for convenience.
 
@@ -242,6 +281,7 @@ This should create a directory called /usr/local/robotoy with the following cont
  
 	/usr/local/robotoy
 		/bin/
+			checkup.sh 	-> Script for checking system prerequisites
 			RoboToy		-> *nix script file for starting RoboToy manually
 			RoboToy.bat	-> Windows file, you may ignore this
 			robotoy_service.sh -> Script in System-V style for running RoboToy as a service
@@ -256,6 +296,14 @@ Change configurations as needed. The default configuration file is located at:
   
 	/usr/local/robotoy/config.properties
   
+  Before running RoboToy script you may want to run the 'checkup.sh' script located in 'bin' expanded directory.
+  
+<pre>
+    /usr/local/robotoy/bin/checkup.sh
+</pre>
+
+  This script will check if your system satisfies all RoboToy requirements (e.g.: Java version, other packages, etc.). If any item is shown as 'FAIL', you should review the installation steps described in software installation page in RoboToy Wiki. 
+
 Test if everything is ok by running RoboToy script as root.
   
     $ sudo /usr/local/robotoy/bin/RoboToy
