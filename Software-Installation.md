@@ -292,7 +292,7 @@ This should create a directory called /usr/local/robotoy with the following cont
 			RoboToy-1.0.jar		-> RoboToy Java library
 			*.jar					-> Several third-party Java libraries
 
-Change configurations as needed. The default configuration file is located at:
+Change configurations as needed. Check the [[Configuration]] page for information about the configuration properties and command line options. The default configuration file is located at:
   
 	/usr/local/robotoy/config.properties
   
